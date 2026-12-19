@@ -1,0 +1,119 @@
+name: Bug
+description: Something that exists and behaves wrongly, loses data or is slow.
+title: "[Bug]: "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        One problem per issue. Features belong in the Feature form; research, decisions, docs and chores belong in the Task form.
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched existing issues and found no duplicate.
+          required: true
+        - label: I removed secrets, tokens, server details and personal paths from everything below.
+          required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Desktop UI (Vuetify)
+        - Mobile UI (Framework7)
+        - Revamp theme / tokens / motion
+        - Revamp build seam (vite.revamp.config.ts)
+        - Service worker / PWA / caching
+        - Backend (should be unchanged from upstream)
+        - Database / data safety
+        - Docker image / release
+        - Docs
+        - CI or scripts
+        - Not sure
+    validations:
+      required: true
+
+  - type: dropdown
+    id: stock
+    attributes:
+      label: Reproduces on the stock upstream build?
+      description: Build with `npm run build` (no revamp config). If it reproduces there, it is an upstream bug and may be worth reporting upstream.
+      options:
+        - "Yes"
+        - "No (revamp only)"
+        - Not tested
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: A minimal, repeatable sequence.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+    validations:
+      required: true
+
+  - type: dropdown
+    id: impact
+    attributes:
+      label: Impact
+      options:
+        - Loses or corrupts data
+        - Blocks work completely
+        - Major degradation or frequent failure
+        - Slow (say how slow, on which device, with how many transactions)
+        - Minor or cosmetic
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit
+      placeholder: v2.2.0-revamp.1 or main-revamp @ abc1234
+
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Device, OS, browser and version, desktop or mobile UI, installed PWA or browser tab.
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs, console output or stack traces
+      description: Only the relevant part. Redact secrets.
+      render: shell
+
+  - type: upload
+    id: attachments
+    attributes:
+      label: Screenshots, recordings, or supporting files
+      description: Upload screenshots, short recordings or log files. Redact secrets before uploading.
+    validations:
+      required: false
+      accept: ".png,.jpg,.jpeg,.gif,.webp,.svg,.mp4,.mov,.webm,.log,.txt,.json,.zip"
+
+  - type: textarea
+    id: workaround
+    attributes:
+      label: Workaround

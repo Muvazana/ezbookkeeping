@@ -1,0 +1,53 @@
+name: Task
+description: "Non-feature work: research, a decision, docs, design alignment, release work or a chore."
+title: "[Task]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use the Feature form for roadmap features and implementation slices, and the Bug form for defects.
+
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind
+      options:
+        - Research
+        - Decision
+        - Docs
+        - Design
+        - Chore / refactor
+        - Release / deploy
+        - Upstream sync
+        - Other
+    validations:
+      required: true
+
+  - type: dropdown
+    id: milestone
+    attributes:
+      label: Milestone
+      options:
+        - None / general
+        - R0
+        - R1
+        - R2
+        - R3
+        - R4
+        - Post-R4
+    validations:
+      required: true
+
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal and acceptance criteria
+      description: What should be true when this is done?
+    validations:
+      required: true
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Links, constraints, open questions. No secrets, server details or personal paths.

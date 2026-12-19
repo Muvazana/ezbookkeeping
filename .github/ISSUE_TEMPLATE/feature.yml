@@ -1,0 +1,97 @@
+name: Feature
+description: A roadmap feature, implementation slice, or enhancement to build.
+title: "[Feature]: "
+labels:
+  - enhancement
+body:
+  - type: markdown
+    attributes:
+      value: |
+        One vertical slice or capability per issue. Place it in a GitHub Milestone and on the project timeline before implementation starts, and reference it from the pull request (`Closes #n` or `Part of #n`). Ground rules (upstream-owned paths, data safety, performance budgets) are in the roadmap issue pinned to this repository.
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched existing issues and found no duplicate.
+          required: true
+        - label: This contains no secrets, tokens, server details or personal paths.
+          required: true
+
+  - type: dropdown
+    id: milestone
+    attributes:
+      label: Milestone
+      description: Which roadmap milestone this belongs to.
+      options:
+        - R0
+        - R1
+        - R2
+        - R3
+        - R4
+        - Post-R4 (custom features)
+        - TBD
+    validations:
+      required: true
+
+  - type: input
+    id: feature_ids
+    attributes:
+      label: Feature ID(s)
+      description: ID(s) of this slice from the roadmap issue, or `none` if new.
+      placeholder: TK01, TK02
+
+  - type: checkboxes
+    id: surfaces
+    attributes:
+      label: Surfaces
+      description: Which surfaces this feature touches.
+      options:
+        - label: Desktop UI (Vuetify)
+        - label: Mobile UI (Framework7)
+        - label: Shared theme / tokens / motion
+        - label: Build seam / Docker / CI
+        - label: Backend extension (pkg/ext)
+        - label: Database extension (mvz_ tables)
+        - label: Docs
+
+  - type: textarea
+    id: goal
+    attributes:
+      label: Problem and goal
+      description: What is missing and what should be true for the user when done?
+    validations:
+      required: true
+
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope and acceptance criteria
+      description: Concrete deliverables, design references, performance budgets and verification criteria.
+    validations:
+      required: true
+
+  - type: textarea
+    id: upstream_impact
+    attributes:
+      label: Upstream impact
+      description: Upstream-owned files this touches (target is none), upstream views it shadows, and any schema change (target is none; custom tables must use the `mvz_` prefix).
+      placeholder: "Touches no upstream-owned file. Shadows src/views/desktop/HomePage.vue. No schema change."
+    validations:
+      required: true
+
+  - type: textarea
+    id: out_of_scope
+    attributes:
+      label: Out of scope / follow-ups
+      description: What this slice intentionally leaves for later issues.
+
+  - type: upload
+    id: attachments
+    attributes:
+      label: Design references or mockups
+      description: Optional screenshots or reference files. Redact secrets before uploading.
+    validations:
+      required: false
+      accept: ".png,.jpg,.jpeg,.gif,.webp,.svg,.mp4,.mov,.webm,.pdf,.txt,.json"
