@@ -1,0 +1,2 @@
+# Raster design exports stay out of git (attach previews to PRs instead).
+_export/
